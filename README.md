@@ -1,325 +1,154 @@
- <div align="center">
-
-# Foresiet Cyber Threat eXchange (CTX)
-
-[<img src="docs/images/ctx.svg" alt="Foresiet CTX" />](https://ctx.foresiet.com)
-
-
-### Unified Cyber Threat Intelligence Platform for Security Analysts
-
-Discover, investigate, and correlate global cyber threats with Foresiet CTX — a centralized Cyber Threat Intelligence Platform bringing together vulnerability intelligence, malware intelligence, Indicators of Compromise (IOCs), threat actors, ransomware activity, data leaks, and breach exposure intelligence.
-
-**Turn raw threat data into actionable cyber threat intelligence.**
-
-[**Explore Foresiet CTX →**](https://ctx.foresiet.com)
-
-</div>
-
----
-
-## About Foresiet Cyber Threat eXchange
-
-**Foresiet Cyber Threat eXchange (CTX)** is a comprehensive Cyber Threat Intelligence (CTI) platform designed to help cybersecurity professionals discover, investigate, and understand emerging cyber threats.
-
-CTX consolidates intelligence from public threat intelligence feeds, security research sources, and partner contributions into a unified platform. It enables security analysts, SOC teams, threat hunters, incident responders, and security researchers to explore threats, investigate indicators, and uncover relationships between vulnerabilities, malware, threat actors, campaigns, and compromised infrastructure.
-
-From Common Vulnerabilities and Exposures (CVEs) and Indicators of Compromise (IOCs) to ransomware leaks, exposed datasets, and stolen credentials, Foresiet CTX provides multiple intelligence capabilities through a single web-based platform.
-
-With continuous intelligence collection, integrated enrichment capabilities, and subscription-based intelligence access, CTX helps security teams make informed decisions and strengthen their cyber threat awareness.
-
-## Why Foresiet CTX?
-
-Cyber threats evolve continuously, and intelligence is often scattered across multiple platforms, feeds, and research sources.
-
-Foresiet CTX brings these intelligence capabilities together in one place.
-
-**Key benefits:**
-
-- **Unified Threat Intelligence:** Explore multiple categories of cyber threat intelligence through one platform.
-- **Continuous Intelligence Updates:** Access intelligence collected from integrated public and partner sources.
-- **Threat Correlation:** Discover relationships between indicators, malware, vulnerabilities, campaigns, and threat actors.
-- **IOC Investigation:** Search and enrich IP addresses, domains, URLs, and file hashes.
-- **Vulnerability Monitoring:** Explore newly disclosed and actively exploited vulnerabilities.
-- **Threat Actor Intelligence:** Investigate adversary profiles, campaigns, tooling, and associated indicators.
-- **Ransomware Intelligence:** Monitor ransomware groups, victims, and leak-site activity.
-- **Breach Exposure Investigation:** Search collected leaked data and explore associated public reporting.
-- **Flexible Intelligence Access:** Choose subscription-based access with masked previews, credit-based reveals, and full visibility at the top tier.
-- **Security Automation:** Access REST API and MCP capabilities through the Blacksite plan when enabled.
-
----
-
-## Cyber Threat Intelligence Modules
-
-Foresiet CTX offers dedicated intelligence modules covering different areas of the cybersecurity threat landscape.
-
-### 1. 🌍 Discover — Global Cyber Threat Intelligence
-
-Discover provides a centralized overview of the threat intelligence available across Foresiet CTX.
-
-Features:
-- Intelligence dashboard.
-- Live global threat map.
-- Overview of threat intelligence across platform modules.
-- Centralized threat discovery and exploration.
-
-### 2. 🧬 CVE Alerts — Vulnerability Intelligence
-
-Stay informed about newly disclosed vulnerabilities and known exploited security weaknesses.
-
-Features:
-- CVE discovery and monitoring.
-- Known exploited vulnerability intelligence.
-- Vulnerability-related threat discussions.
-- Emerging vulnerability awareness.
-
-**Intelligence sources:** NVD, CISA Known Exploited Vulnerabilities (KEV), and Telegram CVE chatter.
-
-### 3. 🦠 Malware Intelligence — Malware Analysis & Threat Research
-
-Explore malware samples, malware families, and their associated indicators of compromise.
-
-Features:
-- Malware sample intelligence.
-- Malware family exploration.
-- Associated malicious indicators.
-- Malware-related threat research.
-
-**Intelligence sources:** MalwareBazaar, ThreatFox, URLhaus, VirusShare, and VirusTotal.
-
-### 4. 🔎 IOC Lookup — Indicator of Compromise Investigation
-
-Investigate suspicious indicators and enrich them with associated threat intelligence.
-
-Supported indicators:
-- IP addresses.
-- Domains.
-- URLs.
-- File hashes.
-
-Features:
-- IOC search and investigation.
-- Indicator enrichment.
-- Threat intelligence correlation.
-- VirusTotal enrichment.
-
-### 5. 🎭 Threat Actors — Adversary Intelligence
-
-Understand threat actors, their campaigns, tooling, and associated infrastructure.
-
-Features:
-- Threat actor profiles.
-- Campaign intelligence.
-- Adversary tooling.
-- Linked indicators of compromise.
-- Cross-referenced threat intelligence.
-
-**Intelligence sources:** RSS threat reports, 1275.ru, Rosti, IOC correlation, and partner actor intelligence feeds.
-
-### 6. 🗺️ Attack Navigator — MITRE ATT&CK Intelligence
-
-Explore adversary tactics, techniques, groups, and software through the MITRE ATT&CK framework.
-
-Features:
-- ATT&CK tactics.
-- Attack techniques.
-- Threat groups.
-- Adversary software.
-- Structured adversary behavior intelligence.
-
-**Intelligence source:** MITRE ATT&CK.
-
-### 7. 💀 Ransom Leaks — Ransomware Threat Intelligence
-
-Monitor ransomware groups, victim activity, and ransomware leak sites.
-
-Features:
-- Ransomware group intelligence.
-- Victim tracking.
-- Leak-site monitoring.
-- Ransomware ecosystem visibility.
-
-**Intelligence sources:** ransomware.live and RansomLook.
-
-### 8. 📂 Data Leaks — Data Leak Intelligence
-
-Explore curated leaked datasets maintained by the Foresiet team.
-
-Features:
-- Curated leaked datasets.
-- Structured leak intelligence.
-- Dataset exploration.
-- Administrative imports through JSON files or pasted text.
-
-### 9. 🛡️ Breach Exposure — Data Breach & Organizational Exposure
-
-Investigate whether an organization appears in collected leaked datasets and explore related public reporting.
-
-Features:
-- Organizational exposure searches.
-- Leaked-data investigation.
-- Breach-related intelligence.
-- Public news coverage.
-- Official breach notices.
-
-**Intelligence sources:** Collected leak and breach intelligence, 293 public news feeds, and official notices.
-
-### 10. 🔐 Stealer Logs — Stolen Credential Intelligence
-
-Investigate stolen-credential intelligence maintained in an encrypted local store.
-
-Features:
-- Stolen-credential search.
-- Credential exposure investigation.
-- Encrypted intelligence storage.
-
-**Intelligence source:** Project Hail Mary feed (requires its associated key).
-
-### 11. 🧪 Threat Lab — On-Demand Threat Analysis
-
-Perform on-demand analysis of suspicious indicators and files.
-
-Supported targets:
-- IP addresses.
-- Domains.
-- URLs.
-- File hashes.
-- Files.
-
-Threat Lab provides an on-demand investigation capability for analysts who need additional intelligence about suspicious artifacts.
-
-### 12. 🤝 Community Intel — Collaborative Threat Intelligence
-
-Contribute and explore community-driven threat intelligence.
-
-Features:
-- Member intelligence submissions.
-- Community intelligence sharing.
-- Administrative review and approval.
-- Approved intelligence integrated into CTX.
-
-### 13. 📰 Foresiet Reports — Cybersecurity Research & Intelligence Reports
-
-Explore threat intelligence reports published by the Foresiet team.
-
-Features:
-- Curated threat intelligence reports.
-- Security research and analysis.
-- Threat landscape insights.
-- Published intelligence content.
-
-### 14. 🔌 API Access — Cyber Threat Intelligence Integration
-
-Integrate Foresiet CTX intelligence into external security applications and automated workflows.
-
-Features:
-- REST API access.
-- Model Context Protocol (MCP) endpoint.
-- Programmatic intelligence retrieval.
-- Security workflow automation.
-
-**Availability:** Blacksite subscription plan, when enabled.
-
----
-
-## Threat Intelligence Sources
-
-Foresiet CTX brings together intelligence from public cybersecurity databases, threat intelligence platforms, security research sources, and partner contributions.
-
-| Intelligence Category | Sources |
-|---|---|
-| Vulnerability Intelligence | NVD, CISA KEV, Telegram |
-| Malware Intelligence | MalwareBazaar, ThreatFox, URLhaus, VirusShare, VirusTotal |
-| IOC Intelligence | Integrated IOC feeds, VirusTotal |
-| Threat Actor Intelligence | RSS reports, 1275.ru, Rosti, partner feeds |
-| Adversary Intelligence | MITRE ATT&CK |
-| Ransomware Intelligence | ransomware.live, RansomLook |
-| Data Leak Intelligence | Foresiet-curated datasets |
-| Breach Exposure | Public news feeds and official notices |
-| Stealer Log Intelligence | Project Hail Mary |
-| Community Intelligence | CTX community contributions |
-
----
-
-## Subscription & Credit-Based Intelligence Access
-
-Foresiet CTX uses a subscription and credit-based access model that allows users to explore threat intelligence according to their subscription tier.
-
-| Subscription Tier | Access |
-|---|---|
-| Free | Masked intelligence previews |
-| Paid | Credit-based intelligence reveals |
-| Top Tier | Full intelligence visibility |
-| Blacksite | REST API and MCP access, when enabled |
-
-### How CTX Intelligence Access Works
-
-- **Free Access:** Explore the platform and view masked intelligence previews.
-- **Paid Access:** Unlock protected intelligence using available credits.
-- **Top-Tier Access:** Access full intelligence visibility according to subscription entitlements.
-- **Blacksite Access:** Access API and MCP capabilities when enabled.
-
-This model provides flexible access to threat intelligence while supporting deeper investigations for subscribers.
-
----
-
-## Who Can Benefit from Foresiet CTX?
-
-Foresiet Cyber Threat eXchange is designed for cybersecurity professionals who need access to actionable threat intelligence.
-
-**SOC Analysts**
-
-Investigate suspicious indicators, vulnerabilities, malware activity, and emerging threats.
-
-**Threat Intelligence Analysts**
-
-Research threat actors, campaigns, adversary tooling, and relationships between threat indicators.
-
-**Threat Hunters**
-
-Explore malicious infrastructure, IOCs, and threat intelligence correlations.
-
-**Incident Responders**
-
-Enrich suspicious artifacts and investigate associated threat activity.
-
-**Security Researchers**
-
-Explore malware intelligence, vulnerabilities, ransomware activity, and exposed datasets.
-
-**Cybersecurity Teams**
-
-Investigate organizational exposure, breach intelligence, and emerging cyber threats.
-
-**Security Automation Engineers**
-
-Integrate threat intelligence into external applications and workflows through available API and MCP access.
-
----
-
-## Explore Foresiet CTX
-
-Take a closer look at a unified cyber threat intelligence platform designed to bring global threat intelligence into one environment.
-
-Whether you are investigating a suspicious IP address, tracking a threat actor, researching malware, monitoring ransomware activity, or exploring organizational exposure, Foresiet CTX provides dedicated capabilities to support your investigations.
-
 <div align="center">
 
-### Discover. Investigate. Correlate.
+<a href="https://ctx.foresiet.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
+    <img src="docs/images/hero-light.png" alt="Introducing foresiet CTX, the Cyber Threat eXchange. One place to explore, track and share threat intelligence." width="100%">
+  </picture>
+</a>
 
-**Explore the Cyber Threat eXchange.**
+<br>
 
-[**LAUNCH FORESIET CTX →**](https://ctx.foresiet.com)
-
-https://ctx.foresiet.com
+**[Open CTX](https://ctx.foresiet.com)** &nbsp;·&nbsp; **[Create a free account](https://ctx.foresiet.com/signup)** &nbsp;·&nbsp; **[Website](https://foresiet-official.github.io/ctx-public/)** &nbsp;·&nbsp; **[Talk to the team](https://ctx.foresiet.com/request-demo)**
 
 </div>
 
----
+<br>
+
+## About Cyber Threat eXchange
+
+**Cyber Threat eXchange (CTX)** is the threat intelligence platform by Foresiet. It helps security professionals discover, investigate and understand emerging threats from a single web workspace.
+
+CTX brings vulnerabilities, malware, indicators of compromise, threat actors, ransomware activity, data leaks and breach exposure together. Intelligence is collected continuously, reviewed and linked, so you can move from a CVE to the malware that uses it, from an indicator to the actor behind it, and from a ransomware listing to the group's full profile.
+
+Access follows your plan: masked previews to start, credits to reveal what you need, and full visibility for teams.
+
+<br>
+
+## How it works
+
+- **Explore.** Start on Discover with a map of global threat activity, then open any module from one place.
+- **Track.** Follow CVE alerts, ransomware groups, data leaks and threat actors as they change.
+- **Correlate.** One value leads to the whole story: indicators, malware, CVEs and actors are linked.
+- **Share.** Report what you find in Community Intel. Every approved report earns 5 credits.
+
+<br>
+
+## Modules
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/modules-dark.png">
+  <img src="docs/images/modules-light.png" alt="Twelve modules: Discover, CVE Alerts, Malware Intelligence, IOC Lookup, Threat Actors, Attack Navigator, Ransomware, Data Leaks, Breach Exposure, Threat Lab, Community Intel and Foresiet Reports." width="100%">
+</picture>
+
+<details>
+<summary><b>What each module includes</b></summary>
+
+<br>
+
+| Module | What you get |
+|---|---|
+| **Discover** | Global threat map, an overview of every module, the starting point for any search |
+| **CVE Alerts** | New and exploited vulnerabilities, true severity scores, links to related malware and actors |
+| **Malware Intelligence** | Samples and families, linked indicators of compromise, how each family is used |
+| **IOC Lookup** | IP addresses, domains, URLs and file hashes, one risk score per indicator, your recent searches |
+| **Threat Actors** | Profiles and every known alias, campaigns and tooling, mapped to MITRE ATT&CK |
+| **Attack Navigator** | MITRE ATT&CK tactics, techniques, groups and software |
+| **Ransomware** | Groups and their activity, leak-site listings over time, status from the latest sighting |
+| **Data Leaks** | Leak records reviewed by the Foresiet team, structured and searchable |
+| **Breach Exposure** | Search an organisation, matches in collected leaks, public reporting and official notices |
+| **Threat Lab** | On-demand analysis of IPs, domains and URLs, with file hashes and files by plan |
+| **Community Intel** | Submit what you find, reviewed by the Foresiet team, 5 credits per approved report |
+| **Foresiet Reports** | Threat landscape research, from global threats to India |
+| **API & MCP** | REST API and an MCP endpoint for AI agents, on the Blacksite plan |
+
+</details>
+
+<br>
+
+## Why security teams choose CTX
+
+- **One place for everything.** Vulnerabilities, malware, indicators, actors, ransomware, leaks and exposure in one workspace.
+- **Always collecting.** Intelligence is collected and refreshed continuously, so you see change as it happens.
+- **Connected, not scattered.** Records are linked, so a single indicator leads to the malware, CVE and actor behind it.
+- **Evidence first.** AI summaries are built from the records you can see, never from guesses.
+- **Open only what you need.** Masked previews, credits to reveal a record, and full visibility for teams.
+- **Keeps you sharp.** Daily missions, streaks and King of the Hill reward the analysts who show up.
+
+<br>
+
+## Plans
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/plans-dark.png">
+  <img src="docs/images/plans-light.png" alt="Three plans. Recon is free, with masked previews and credits. Operator is for analysts, with lower reveal prices and AI summaries. Blacksite is for teams, with full visibility, file analysis and API access." width="100%">
+</picture>
+
+Start free on **Recon** with a work email. **Operator** and **Blacksite** are arranged with the Foresiet team. API and MCP access on Blacksite is switched on per account.
+
+<br>
+
+## Who CTX is for
+
+- **SOC analysts:** Check suspicious indicators, vulnerabilities and malware activity fast.
+- **Threat intelligence analysts:** Research actors, campaigns, tooling and how indicators relate.
+- **Threat hunters:** Explore malicious infrastructure and the links between indicators.
+- **Incident responders:** Enrich suspicious artefacts and see the activity around them.
+- **Security researchers:** Study malware, vulnerabilities, ransomware activity and exposed data.
+- **Security teams:** Check your organisation's exposure and follow emerging threats.
+- **Automation engineers:** Bring CTX intelligence into your own tools through the API and MCP.
+
+<br>
+
+## Frequently asked questions
+
+<details>
+<summary><b>Is there a free plan?</b></summary>
+<br>
+Yes. Recon is free. Create an account with your work email; personal mail addresses are not accepted.
+</details>
+
+<details>
+<summary><b>What can I look up?</b></summary>
+<br>
+IP addresses, domains, URLs, file hashes, CVE numbers, threat actor names and aliases, and organisations for breach exposure.
+</details>
+
+<details>
+<summary><b>How do credits work?</b></summary>
+<br>
+On Recon and Operator you reveal records with credits. You earn credits by signing in, keeping a streak and getting community reports approved. Blacksite sees everything without credits.
+</details>
+
+<details>
+<summary><b>Can my own tools connect to CTX?</b></summary>
+<br>
+Yes, on the Blacksite plan: a REST API and an MCP endpoint, switched on per account by the Foresiet team.
+</details>
+
+<details>
+<summary><b>Is CTX open source?</b></summary>
+<br>
+No. This repository is the public page for CTX. No code or data is published here.
+</details>
+
+<br>
 
 ## About Foresiet
 
-Foresiet focuses on cybersecurity intelligence and solutions that help security professionals discover, investigate, and understand the evolving cyber threat landscape.
+Foresiet builds cybersecurity intelligence that helps security professionals discover, investigate and understand the changing threat landscape. Cyber Threat eXchange is where that intelligence comes together for threat discovery, research and investigation.
 
-Through Cyber Threat eXchange (CTX), Foresiet brings multiple intelligence categories and sources together in a unified environment for threat discovery, research, and investigation.
+<br>
 
----
+<div align="center">
+
+<a href="https://ctx.foresiet.com/signup">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/closing-dark.png">
+    <img src="docs/images/closing-light.png" alt="Explore. Track. Share. ctx.foresiet.com. Create your free account." width="100%">
+  </picture>
+</a>
+
+<sub>© 2026 Foresiet Cyber Threat eXchange (CTX). All rights reserved.</sub>
+
+</div>

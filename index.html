@@ -1,516 +1,356 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Foresiet CTX | Cyber Threat Intelligence Platform</title>
-
-  <meta name="description" content="Foresiet Cyber Threat eXchange (CTX) is a unified cyber threat intelligence platform for vulnerability monitoring, malware intelligence, IOC investigation, threat actors, ransomware and breach exposure.">
-
-  <meta name="keywords" content="Foresiet CTX, Cyber Threat Intelligence, CTI Platform, IOC Lookup, CVE Alerts, Malware Intelligence, Threat Actors, Ransomware Intelligence, Breach Exposure">
-
+  <title>Cyber Threat eXchange (CTX) by Foresiet | Threat Intelligence Platform</title>
+  <meta name="description" content="Cyber Threat eXchange (CTX) by Foresiet: one place to explore, track and share threat intelligence. CVE alerts, malware, IOC lookup, threat actors, ransomware, data leaks and breach exposure.">
+  <meta name="keywords" content="Foresiet CTX, Cyber Threat eXchange, threat intelligence platform, CTI, IOC lookup, CVE alerts, malware intelligence, threat actors, MITRE ATT&CK, ransomware, data leaks, breach exposure">
   <meta name="author" content="Foresiet">
-  <link rel="canonical" href="https://ctx.github.io/">
-
-  <meta property="og:title" content="Foresiet Cyber Threat eXchange">
-  <meta property="og:description" content="Discover. Investigate. Correlate. Unified Cyber Threat Intelligence Platform.">
+  <link rel="canonical" href="https://foresiet-official.github.io/ctx-public/">
+  <link rel="icon" href="docs/images/foresiet-shield.png">
+  <meta property="og:title" content="Cyber Threat eXchange (CTX) by Foresiet">
+  <meta property="og:description" content="Explore. Track. Share. One place for threat intelligence.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ctx.github.io/">
-  <meta property="og:image" content="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp">
-
-  <meta name="theme-color" content="#fff8f1">
-
+  <meta property="og:url" content="https://foresiet-official.github.io/ctx-public/">
+  <meta property="og:image" content="https://foresiet-official.github.io/ctx-public/docs/images/hero-light.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --orange: #ed8737;
-      --orange-dark: #d96d20;
-      --orange-light: #fff0e1;
-      --orange-pale: #fff8f1;
-      --text: #292b30;
-      --muted: #687078;
-      --border: #f0dfcf;
-      --white: #ffffff;
-      --shadow: 0 8px 30px rgba(115, 73, 35, 0.07);
+      --orange: #f16829; --ink: #0b1220; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb;
+      --soft: #f8f7f5; --recon: #2563eb; --operator: #f97316; --blacksite: #a855f7;
     }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { margin: 0; background: #fff; color: var(--text); font-family: Roboto, Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); }
+    h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -.02em; }
+    h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 900; line-height: 1.1; margin-top: 14px; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 680px; }
+    section { padding: 96px 0; }
+    .center { text-align: center; } .center .lead { margin: 14px auto 0; }
 
-    * {
-      box-sizing: border-box;
+    /* top bar: one short floating glass panel */
+    .bar { position: sticky; top: 14px; z-index: 20; display: flex; justify-content: center; padding: 0 20px; }
+    .bar-inner { display: flex; align-items: center; gap: 28px; padding: 10px 12px 10px 16px; background: rgba(255,255,255,.78);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 999px; }
+    .lockup { display: inline-flex; align-items: center; gap: 9px; }
+    .lockup img { width: 30px; height: 30px; }
+    .lockup b { display: block; font-size: 13px; font-weight: 900; color: var(--ink); line-height: 1.1; white-space: nowrap; }
+    .lockup small { display: block; font-size: 10px; font-weight: 700; color: var(--ink); }
+    .lockup small span { color: var(--orange); }
+    .links { display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: #374151; }
+    .links a:hover { color: var(--orange); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      border: 1.5px solid var(--orange); color: var(--orange); background: transparent; transition: background .2s; }
+    .btn:hover { background: rgba(241,104,41,.07); }
+    .btn.plain { border-color: #d1d5db; color: var(--ink); }
+    .btn.plain:hover { background: var(--soft); }
+    .btn.small { padding: 8px 16px; font-size: 13px; }
+
+    /* hero */
+    .hero { position: relative; padding: 110px 0 70px; text-align: center; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(60% 50% at 50% 0%, rgba(241,104,41,.09), transparent 70%),
+                  radial-gradient(circle, rgba(15,23,42,.08) 1px, transparent 1.4px) 0 0/22px 22px;
+      -webkit-mask-image: linear-gradient(#000, transparent 85%); mask-image: linear-gradient(#000, transparent 85%); }
+    .pill { display: inline-block; padding: 6px 14px; border: 1px solid rgba(241,104,41,.35); border-radius: 999px; color: var(--orange); font-size: 12px; font-weight: 700; }
+    .hero h1 { font-size: clamp(40px, 6.4vw, 76px); font-weight: 900; line-height: 1.02; letter-spacing: -.035em; margin: 26px auto 22px; max-width: 1040px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(transparent 88%, var(--orange) 88%, var(--orange) 96%, transparent 96%); }
+    .hero p { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0 auto; }
+    .cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .stats { display: flex; justify-content: center; margin: 56px auto 0; max-width: 820px; }
+    .stats div { flex: 1; padding: 0 18px; border-left: 1px solid var(--line); }
+    .stats div:first-child { border-left: 0; }
+    .stats b { display: block; font-size: 24px; font-weight: 900; color: var(--ink); }
+    .stats span { font: 500 10.5px/1.4 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* about */
+    .about { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+    .about p { margin: 0 0 18px; font-size: 17px; color: #374151; }
+    .signals { border: 1px solid var(--line); border-radius: 22px; padding: 28px; background: linear-gradient(160deg, #fff, #fbfaf8); }
+    .signal { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .signal:first-of-type { border-top: 0; }
+    .signal i { flex: none; width: 36px; height: 36px; border-radius: 10px; background: rgba(241,104,41,.1); display: grid; place-items: center; }
+    .signal svg { width: 18px; height: 18px; stroke: var(--orange); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .signal b { display: block; color: var(--ink); font-size: 15px; }
+    .signal span { color: var(--muted); font-size: 14px; }
+
+    /* steps and grids: hairline columns, no cards */
+    .cols { display: grid; gap: 28px; margin-top: 48px; }
+    .c4 { grid-template-columns: repeat(4, 1fr); } .c3 { grid-template-columns: repeat(3, 1fr); }
+    .col { border-top: 1px solid #d1d5db; padding-top: 18px; }
+    .col .eyebrow { color: var(--muted); font-size: 11px; }
+    .col h3 { font-size: 17px; font-weight: 700; margin: 10px 0 6px; }
+    .col p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .mod { display: grid; grid-template-columns: 56px 1fr; border-top: 1px solid #d1d5db; padding-top: 18px; }
+    .mod .n { font-size: 30px; font-weight: 400; color: var(--orange); line-height: 1; }
+    .mod h3 { font-size: 18px; font-weight: 700; }
+    .mod p { margin: 6px 0 10px; color: var(--muted); font-size: 14.5px; }
+    .mod ul { margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: #374151; }
+    .mod li { padding-left: 16px; position: relative; margin: 3px 0; }
+    .mod li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); opacity: .55; }
+    .band { background: var(--soft); }
+
+    /* why */
+    .why { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 40px; }
+    .why div { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .why i { flex: none; width: 8px; height: 8px; margin-top: 9px; border-radius: 50%; background: var(--orange); }
+    .why b { display: block; color: var(--ink); }
+    .why span { color: var(--muted); font-size: 14.5px; }
+
+    /* plans */
+    .plan { border-top: 3px solid; padding-top: 22px; }
+    .plan .head { display: flex; align-items: center; gap: 12px; }
+    .plan svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .plan h3 { font-size: 26px; font-weight: 900; }
+    .plan .eyebrow { display: block; margin-top: 2px; }
+    .plan ul { list-style: none; padding: 0; margin: 20px 0 0; }
+    .plan li { padding: 9px 0 9px 28px; position: relative; color: #374151; font-size: 15px; border-bottom: 1px solid var(--line); }
+    .plan li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 12px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); color: var(--c); }
+    .note { margin-top: 28px; color: var(--muted); font-size: 14.5px; }
+
+    /* faq */
+    .faq { display: grid; grid-template-columns: 300px 1fr; gap: 48px; }
+    details { border-top: 1px solid var(--line); padding: 18px 0; }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-weight: 700; color: var(--ink); }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 20px; line-height: 1; }
+    details[open] summary::after { content: "\00d7"; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; max-width: 640px; }
+
+    /* closing card */
+    .final { border: 1px solid var(--line); border-radius: 26px; padding: 44px 48px; display: flex; justify-content: space-between; align-items: center; gap: 32px;
+      background: radial-gradient(70% 120% at 100% 0%, rgba(241,104,41,.08), transparent 60%), linear-gradient(135deg, #fbfaff, #fff); }
+    .final h2 { font-size: clamp(28px, 3.6vw, 40px); text-transform: uppercase; letter-spacing: -.03em; }
+    .final p { color: var(--muted); margin: 12px 0 0; max-width: 520px; }
+    .final .cta { margin: 0; flex-direction: column; }
+
+    footer { padding: 56px 0 40px; }
+    .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+    .foot p { margin: 10px 0 0; font-weight: 700; color: var(--ink); font-size: 14px; }
+    .foot nav { display: flex; gap: 22px; font-size: 13.5px; font-weight: 500; color: #4b5563; }
+    .foot nav a:hover { color: var(--orange); }
+    .copy { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 20px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .links { display: none; } .bar-inner { gap: 14px; }
+      .about, .faq { grid-template-columns: 1fr; gap: 32px; }
+      .c4, .c3 { grid-template-columns: 1fr 1fr; } .why { grid-template-columns: 1fr; }
+      .final { flex-direction: column; align-items: flex-start; padding: 32px; } .final .cta { flex-direction: row; }
+      .stats { flex-wrap: wrap; row-gap: 18px; } .stats div { flex: 0 0 50%; }
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--white);
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont,
-                   "Segoe UI", Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: var(--orange-dark);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    /* Navigation */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand img {
-      display: block;
-      width: 145px;
-      max-height: 52px;
-      object-fit: contain;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-links a {
-      color: var(--text);
-    }
-
-    .nav-links .nav-cta {
-      color: white;
-      background: var(--orange);
-      padding: 10px 18px;
-      border-radius: 8px;
-    }
-
-    /* Hero */
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, #ffe5cc 0, transparent 32%),
-        linear-gradient(135deg, #fffaf5, #fff0e1);
-      padding: 85px 20px 80px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-logo {
-      width: 175px;
-      max-width: 65%;
-      margin-bottom: 25px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 15px;
-      border: 1px solid #f5c69f;
-      border-radius: 30px;
-      background: #fff8f1;
-      color: var(--orange-dark);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      max-width: 900px;
-      margin: 22px auto 16px;
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.13;
-      letter-spacing: -1.8px;
-    }
-
-    .hero h1 span {
-      color: var(--orange-dark);
-    }
-
-    .hero p {
-      max-width: 790px;
-      margin: 0 auto;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 13px 23px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: 0.2s ease;
-    }
-
-    .button-primary {
-      background: var(--orange);
-      color: white;
-      box-shadow: 0 5px 15px rgba(237, 135, 55, 0.2);
-    }
-
-    .button-primary:hover {
-      background: var(--orange-dark);
-      color: white;
-      text-decoration: none;
-      transform: translateY(-2px);
-    }
-
-    .button-secondary {
-      background: white;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    /* Content */
-
-    .content-section {
-      padding: 65px 0;
-    }
-
-    .section-heading {
-      margin-bottom: 28px;
-    }
-
-    .section-heading h2 {
-      margin: 0 0 10px;
-      font-size: 30px;
-      letter-spacing: -0.5px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .accent-line {
-      width: 55px;
-      height: 4px;
-      background: var(--orange);
-      border-radius: 5px;
-      margin-bottom: 16px;
-    }
-
-    /* Markdown content */
-
-    #content {
-      overflow-wrap: anywhere;
-    }
-
-    #content h1 {
-      font-size: 2rem;
-      line-height: 1.25;
-      margin-top: 42px;
-    }
-
-    #content h2 {
-      font-size: 1.75rem;
-      line-height: 1.3;
-      margin-top: 58px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    #content h3 {
-      font-size: 1.25rem;
-      margin-top: 35px;
-      color: #383b40;
-    }
-
-    #content p {
-      margin: 16px 0;
-    }
-
-    #content strong {
-      color: #33353a;
-    }
-
-    #content img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    #content table {
-      display: block;
-      width: 100%;
-      overflow-x: auto;
-      border-collapse: collapse;
-      margin: 24px 0;
-      border-radius: 10px;
-    }
-
-    #content th,
-    #content td {
-      border: 1px solid var(--border);
-      padding: 12px 15px;
-      text-align: left;
-    }
-
-    #content th {
-      background: var(--orange-light);
-      color: #713d19;
-    }
-
-    #content tr:nth-child(even) td {
-      background: #fffcf9;
-    }
-
-    #content ul,
-    #content ol {
-      padding-left: 25px;
-    }
-
-    #content li {
-      margin: 7px 0;
-    }
-
-    #content blockquote {
-      margin: 22px 0;
-      padding: 12px 20px;
-      background: var(--orange-pale);
-      border-left: 4px solid var(--orange);
-      border-radius: 0 8px 8px 0;
-      color: var(--muted);
-    }
-
-    #content pre {
-      overflow-x: auto;
-      padding: 18px;
-      background: #fff8f1;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    #content code {
-      font-family: Consolas, Monaco, monospace;
-    }
-
-    #content hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 40px 0;
-    }
-
-    /* CTA */
-
-    .final-cta {
-      margin: 65px 0;
-      padding: 55px 25px;
-      text-align: center;
-      border: 1px solid #f5d3b5;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #fff8f1, #ffeddd);
-    }
-
-    .final-cta h2 {
-      margin: 0 0 12px;
-      font-size: 32px;
-    }
-
-    .final-cta p {
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    /* Footer */
-
-    footer {
-      background: #fffaf5;
-      border-top: 1px solid var(--border);
-      padding: 35px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    footer img {
-      width: 125px;
-      max-height: 55px;
-      object-fit: contain;
-      margin-bottom: 10px;
-    }
-
-    footer strong {
-      color: var(--text);
-    }
-
-    @media (max-width: 700px) {
-      .nav-links {
-        gap: 12px;
-        font-size: 12px;
-      }
-
-      .nav-links a:not(.nav-cta) {
-        display: none;
-      }
-
-      .hero {
-        padding: 65px 15px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      .content-section {
-        padding: 40px 0;
-      }
-
-      #content h2 {
-        font-size: 1.5rem;
-      }
-    }
+    @media (max-width: 560px) { .c4, .c3 { grid-template-columns: 1fr; } section { padding: 72px 0; } }
   </style>
 </head>
-
 <body>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="https://foresiet.com">
-        <img
-          src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp"
-          alt="Foresiet Logo">
-      </a>
+<div class="bar">
+  <div class="bar-inner">
+    <a class="lockup" href="#top" aria-label="Cyber Threat eXchange (CTX) by Foresiet">
+      <img src="docs/images/foresiet-shield.png" alt="">
+      <span><b>Cyber Threat eXchange (CTX)</b><small>By <span>Foresiet</span></small></span>
+    </a>
+    <nav class="links">
+      <a href="#about">About</a><a href="#platform">Platform</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="https://ctx.foresiet.com">Open CTX &rarr;</a>
+  </div>
+</div>
 
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#content">Platform</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="https://ctx.foresiet.com">
-          Launch CTX →
-        </a>
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill">Cyber Threat eXchange &middot; by Foresiet</span>
+    <h1>Explore, track and share threat intelligence in <em>one place</em>.</h1>
+    <p>CTX brings vulnerabilities, malware, indicators, threat actors, ransomware, data leaks and breach exposure into one workspace, built for security analysts, threat hunters and security teams.</p>
+    <div class="cta">
+      <a class="btn" href="https://ctx.foresiet.com/signup">Create a free account &rarr;</a>
+      <a class="btn plain" href="#platform">Explore the platform</a>
+    </div>
+    <div class="stats">
+      <div><b>13</b><span>Modules in one workspace</span></div>
+      <div><b>MITRE</b><span>ATT&amp;CK mapped actors</span></div>
+      <div><b>Free</b><span>Recon plan to start</span></div>
+      <div><b>API &amp; MCP</b><span>For your own tools</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2>About Cyber Threat eXchange</h2>
+    </div>
+    <div>
+      <p><b>Cyber Threat eXchange (CTX)</b> is the threat intelligence platform by Foresiet. It helps security professionals discover, investigate and understand emerging threats from a single web workspace.</p>
+      <p>Intelligence is collected continuously, reviewed and linked together. Move from a CVE to the malware that uses it, from an indicator to the actor behind it, and from a ransomware listing to the group's full profile.</p>
+      <p>Access follows your plan: masked previews to start, credits to reveal what you need, and full visibility for teams.</p>
+      <div class="signals">
+        <span class="eyebrow">What CTX does for you</span>
+        <div class="signal"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i><div><b>Investigate any value</b><span>IPs, domains, URLs, hashes, CVEs, actor names and organisations.</span></div></div>
+        <div class="signal"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><div><b>Follow what changes</b><span>New CVEs, ransomware listings, leaks and actor activity as it happens.</span></div></div>
+        <div class="signal"><i><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></i><div><b>See the connections</b><span>Indicators, malware, vulnerabilities and actors linked in one view.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">How it works</span>
+      <h2>How CTX works</h2>
+    </div>
+    <div class="cols c4">
+      <div class="col"><span class="eyebrow">01 &middot; Explore</span><h3>Start anywhere</h3><p>Discover maps global threat activity and opens every module from one place.</p></div>
+      <div class="col"><span class="eyebrow">02 &middot; Track</span><h3>Follow what changes</h3><p>CVE alerts, ransomware groups, data leaks and threat actors, as they move.</p></div>
+      <div class="col"><span class="eyebrow">03 &middot; Correlate</span><h3>Connect the dots</h3><p>One value leads to the whole story: indicators, malware, CVEs and actors are linked.</p></div>
+      <div class="col"><span class="eyebrow">04 &middot; Share</span><h3>Give back</h3><p>Report what you find in Community Intel. Every approved report earns 5 credits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <span class="eyebrow">Platform</span>
+    <h2>Thirteen modules, one workspace</h2>
+    <p class="lead">Every area of the threat landscape has its own module, and every module links to the others.</p>
+    <div class="cols c3">
+      <div class="mod"><span class="n">01</span><div><h3>Discover</h3><p>The overview of everything CTX holds.</p><ul><li>Global threat map</li><li>Overview of every module</li><li>Starting point for any search</li></ul></div></div>
+      <div class="mod"><span class="n">02</span><div><h3>CVE Alerts</h3><p>Vulnerability intelligence.</p><ul><li>New and exploited vulnerabilities</li><li>True severity scores</li><li>Links to related malware and actors</li></ul></div></div>
+      <div class="mod"><span class="n">03</span><div><h3>Malware Intelligence</h3><p>Malware research and indicators.</p><ul><li>Samples and families</li><li>Linked indicators of compromise</li><li>How each family is used</li></ul></div></div>
+      <div class="mod"><span class="n">04</span><div><h3>IOC Lookup</h3><p>Indicator investigation.</p><ul><li>IPs, domains, URLs and file hashes</li><li>One risk score per indicator</li><li>Your recent searches</li></ul></div></div>
+      <div class="mod"><span class="n">05</span><div><h3>Threat Actors</h3><p>Adversary intelligence.</p><ul><li>Profiles and every known alias</li><li>Campaigns and tooling</li><li>Mapped to MITRE ATT&amp;CK</li></ul></div></div>
+      <div class="mod"><span class="n">06</span><div><h3>Attack Navigator</h3><p>The MITRE ATT&amp;CK framework.</p><ul><li>Tactics and techniques</li><li>Groups and software</li><li>Behaviour behind each attack</li></ul></div></div>
+      <div class="mod"><span class="n">07</span><div><h3>Ransomware</h3><p>Ransomware threat intelligence.</p><ul><li>Groups and their activity</li><li>Leak-site listings over time</li><li>Status from the latest sighting</li></ul></div></div>
+      <div class="mod"><span class="n">08</span><div><h3>Data Leaks</h3><p>Leak intelligence.</p><ul><li>Records reviewed by the Foresiet team</li><li>Structured, searchable fields</li><li>Duplicate posts hidden</li></ul></div></div>
+      <div class="mod"><span class="n">09</span><div><h3>Breach Exposure</h3><p>Organisation exposure.</p><ul><li>Search an organisation</li><li>Matches in collected leaks</li><li>Public reporting and official notices</li></ul></div></div>
+      <div class="mod"><span class="n">10</span><div><h3>Threat Lab</h3><p>On-demand analysis.</p><ul><li>IPs, domains and URLs</li><li>File hashes and files, by plan</li><li>Correlation across actors and malware</li></ul></div></div>
+      <div class="mod"><span class="n">11</span><div><h3>Community Intel</h3><p>Shared intelligence.</p><ul><li>Submit what you find</li><li>Reviewed by the Foresiet team</li><li>5 credits per approved report</li></ul></div></div>
+      <div class="mod"><span class="n">12</span><div><h3>Foresiet Reports</h3><p>Research from Foresiet.</p><ul><li>Threat landscape reports</li><li>From global threats to India</li><li>Written by Foresiet researchers</li></ul></div></div>
+      <div class="mod"><span class="n">13</span><div><h3>API &amp; MCP</h3><p>Intelligence in your own tools.</p><ul><li>REST API</li><li>MCP endpoint for AI agents</li><li>Blacksite plan, switched on per account</li></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <span class="eyebrow">Why CTX</span>
+    <h2>Why security teams choose CTX</h2>
+    <div class="why">
+      <div><i></i><p style="margin:0"><b>One place for everything</b><span>Vulnerabilities, malware, indicators, actors, ransomware, leaks and exposure in one workspace.</span></p></div>
+      <div><i></i><p style="margin:0"><b>Always collecting</b><span>Intelligence is collected and refreshed continuously, so you see change as it happens.</span></p></div>
+      <div><i></i><p style="margin:0"><b>Connected, not scattered</b><span>Records are linked, so a single indicator leads to the malware, CVE and actor behind it.</span></p></div>
+      <div><i></i><p style="margin:0"><b>Evidence first</b><span>AI summaries are built from the records you can see, never from guesses.</span></p></div>
+      <div><i></i><p style="margin:0"><b>Open only what you need</b><span>Masked previews, credits to reveal a record, and full visibility for teams.</span></p></div>
+      <div><i></i><p style="margin:0"><b>Keeps you sharp</b><span>Daily missions, streaks and King of the Hill reward the analysts who show up.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Plans</span>
+      <h2>Three plans, one platform</h2>
+      <p class="lead">Start free on Recon. Operator and Blacksite are arranged with the Foresiet team.</p>
+    </div>
+    <div class="cols c3" style="margin-top:56px">
+      <div class="plan" style="border-color:var(--recon);color:var(--recon);--c:var(--recon)">
+        <div class="head"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.4-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.4 5.5-9.5 5.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><div><h3>Recon</h3><span class="eyebrow" style="color:var(--recon)">Free</span></div></div>
+        <ul><li>Every module, with masked previews</li><li>20 credits to start, more each day you sign in</li><li>Reveal any record with credits</li><li>IP, domain and URL analysis</li></ul>
+      </div>
+      <div class="plan" style="border-color:var(--operator);color:var(--operator);--c:var(--operator)">
+        <div class="head"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-8 8.5C7.5 20.5 4 18 4 13V5.5L12 2l8 3.5V13Z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Operator</h3><span class="eyebrow" style="color:var(--operator)">For analysts</span></div></div>
+        <ul><li>Lower prices for every reveal</li><li>A wallet of up to 100 credits</li><li>AI summaries and the CTX assistant</li><li>File hash analysis in Threat Lab</li></ul>
+      </div>
+      <div class="plan" style="border-color:var(--blacksite);color:var(--blacksite);--c:var(--blacksite)">
+        <div class="head"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m8.5 10 3.5-2 3.5 2v4L12 16l-3.5-2v-4Z"/><path d="M8.5 10 12 12l3.5-2"/><path d="M12 12v4"/></svg><div><h3>Blacksite</h3><span class="eyebrow" style="color:var(--blacksite)">For teams</span></div></div>
+        <ul><li>Everything visible, nothing to unlock</li><li>File analysis in Threat Lab</li><li>REST API and MCP access</li><li>The largest XP boost</li></ul>
+      </div>
+    </div>
+    <p class="note center">Sign up with a work email. API and MCP access on Blacksite is switched on per account.</p>
+  </div>
+</section>
+
+<section class="band" id="who">
+  <div class="wrap">
+    <span class="eyebrow">Who it is for</span>
+    <h2>Who CTX is for</h2>
+    <div class="cols c4">
+      <div class="col"><h3>SOC analysts</h3><p>Check suspicious indicators, vulnerabilities and malware activity fast.</p></div>
+      <div class="col"><h3>Threat intelligence analysts</h3><p>Research actors, campaigns, tooling and how indicators relate.</p></div>
+      <div class="col"><h3>Threat hunters</h3><p>Explore malicious infrastructure and the links between indicators.</p></div>
+      <div class="col"><h3>Incident responders</h3><p>Enrich suspicious artefacts and see the activity around them.</p></div>
+      <div class="col"><h3>Security researchers</h3><p>Study malware, vulnerabilities, ransomware activity and exposed data.</p></div>
+      <div class="col"><h3>Security teams</h3><p>Check your organisation's exposure and follow emerging threats.</p></div>
+      <div class="col"><h3>Automation engineers</h3><p>Bring CTX intelligence into your own tools through the API and MCP.</p></div>
+      <div class="col"><h3>Students and learners</h3><p>Start free on Recon and learn from real threat intelligence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
+    <div>
+      <details open><summary>What is Cyber Threat eXchange (CTX)?</summary><p>CTX is the threat intelligence platform by Foresiet. It brings vulnerabilities, malware, indicators, threat actors, ransomware, data leaks and breach exposure into one workspace.</p></details>
+      <details><summary>Is there a free plan?</summary><p>Yes. Recon is free. Create an account with your work email; personal mail addresses are not accepted.</p></details>
+      <details><summary>What can I look up?</summary><p>IP addresses, domains, URLs, file hashes, CVE numbers, threat actor names and aliases, and organisations for breach exposure.</p></details>
+      <details><summary>How do credits work?</summary><p>On Recon and Operator you reveal records with credits. You earn credits by signing in, keeping a streak and getting community reports approved. Blacksite sees everything without credits.</p></details>
+      <details><summary>Can my own tools connect to CTX?</summary><p>Yes, on the Blacksite plan: a REST API and an MCP endpoint, switched on per account by the Foresiet team.</p></details>
+      <details><summary>Is CTX open source?</summary><p>No. This site and its repository are the public page for CTX. No code or data is published here.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:24px">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <span class="eyebrow">Start in a minute</span>
+        <h2>Explore. Track. Share.</h2>
+        <p>Create a free Recon account and start with any IP, domain, hash, CVE or threat actor. Need Operator or Blacksite for your team? Talk to us.</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href="https://ctx.foresiet.com/signup">Create a free account &rarr;</a>
+        <a class="btn plain" href="https://ctx.foresiet.com/request-demo">Talk to the team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:40px 0 0">
+  <div class="wrap">
+    <span class="eyebrow">About Foresiet</span>
+    <p class="lead" style="margin-top:12px;max-width:820px">Foresiet builds cybersecurity intelligence that helps security professionals discover, investigate and understand the changing threat landscape. Cyber Threat eXchange is where that intelligence comes together for threat discovery, research and investigation.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <span class="lockup"><img src="docs/images/foresiet-shield.png" alt=""><span><b>Cyber Threat eXchange (CTX)</b><small>By <span>Foresiet</span></small></span></span>
+        <p>Safeguard Your Reputation, Data, and Systems.</p>
+      </div>
+      <nav>
+        <a href="https://ctx.foresiet.com">Open CTX</a>
+        <a href="https://ctx.foresiet.com/privacy-policy">Privacy Policy</a>
+        <a href="https://ctx.foresiet.com/terms-of-service">Terms of Service</a>
+        <a href="https://foresiet.com">foresiet.com</a>
       </nav>
     </div>
-  </header>
-
-  <section class="hero">
-    <img
-      class="hero-logo"
-      src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp"
-      alt="Foresiet">
-
-    <div>
-      <span class="eyebrow">Cyber Threat Intelligence Platform</span>
-    </div>
-
-    <h1>
-      Foresiet Cyber Threat <span>eXchange</span>
-    </h1>
-
-    <p>
-      Discover, investigate, and correlate global cyber threats
-      through a unified intelligence platform built for security
-      analysts, threat hunters, and cybersecurity teams.
-    </p>
-
-    <div class="hero-buttons">
-      <a class="button button-primary"
-         href="https://ctx.foresiet.com">
-        Explore Foresiet CTX →
-      </a>
-
-      <a class="button button-secondary"
-         href="#content">
-        Explore Platform
-      </a>
-    </div>
-  </section>
-
-  <main class="container">
-
-    <section class="content-section" id="about">
-      
-
-      <article id="content">
-        <p>Loading Foresiet CTX information...</p>
-      </article>
-    </section>
-
-    <section class="final-cta" id="contact">
-      <h2>Discover. Investigate. Correlate.</h2>
-      <p>
-        Explore the Foresiet Cyber Threat eXchange platform.
-      </p>
-      <a class="button button-primary"
-         href="https://ctx.foresiet.com">
-        LAUNCH FORESIET CTX →
-      </a>
-    </section>
-
-  </main>
-
-  <footer>
-    <a href="https://foresiet.com">
-      <img
-        src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp"
-        alt="Foresiet Logo">
-    </a>
-
-
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
-
-  <script>
-    fetch("./README.md")
-      .then(response => {
-        if (!response.ok) {
-          throw new Error("README.md could not be loaded.");
-        }
-        return response.text();
-      })
-      .then(markdown => {
-        const html = marked.parse(markdown, {
-          gfm: true,
-          breaks: false
-        });
-
-        document.getElementById("content").innerHTML =
-          DOMPurify.sanitize(html);
-      })
-      .catch(error => {
-        document.getElementById("content").innerHTML =
-          "<p>Unable to load product information. Please check README.md.</p>";
-
-        console.error(error);
-      });
-  </script>
+    <div class="copy">&copy; 2026 Foresiet Cyber Threat eXchange (CTX). All rights reserved.</div>
+  </div>
+</footer>
 
 </body>
 </html>
