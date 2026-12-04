@@ -6,7 +6,7 @@
 
 # Foresiet Cyber Threat eXchange (CTX)
 
-[<img src="docs/images/ctx.svg" alt="Foresiet CTX" width="180"/>](https://ctx.foresiet.com)
+[<img src="docs/images/ctx.svg" alt="Foresiet CTX" />](https://ctx.foresiet.com)
 
 
 ### Unified Cyber Threat Intelligence Platform for Security Analysts
