@@ -6,71 +6,257 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Foresiet CTX | Cyber Threat Intelligence Platform</title>
-  <meta name="description" content="Discover, investigate and correlate cyber threats with Foresiet CTX. Explore CVE alerts, malware intelligence, IOC lookup, threat actors, ransomware, data leaks and breach exposure.">
-  <meta name="keywords" content="Cyber Threat Intelligence, CTI Platform, IOC Lookup, CVE Alerts, Malware Intelligence, Threat Actors, Ransomware Intelligence, Breach Exposure">
+
+  <meta name="description" content="Foresiet Cyber Threat eXchange (CTX) is a unified cyber threat intelligence platform for vulnerability monitoring, malware intelligence, IOC investigation, threat actors, ransomware and breach exposure.">
+
+  <meta name="keywords" content="Foresiet CTX, Cyber Threat Intelligence, CTI Platform, IOC Lookup, CVE Alerts, Malware Intelligence, Threat Actors, Ransomware Intelligence, Breach Exposure">
+
   <meta name="author" content="Foresiet">
   <link rel="canonical" href="https://ctx.github.io/">
 
   <meta property="og:title" content="Foresiet Cyber Threat eXchange">
-  <meta property="og:description" content="Unified Cyber Threat Intelligence Platform for Security Analysts">
-  <meta property="og:url" content="https://ctx.github.io/">
+  <meta property="og:description" content="Discover. Investigate. Correlate. Unified Cyber Threat Intelligence Platform.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ctx.github.io/">
   <meta property="og:image" content="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp">
 
+  <meta name="theme-color" content="#fff8f1">
+
   <style>
+    :root {
+      --orange: #ed8737;
+      --orange-dark: #d96d20;
+      --orange-light: #fff0e1;
+      --orange-pale: #fff8f1;
+      --text: #292b30;
+      --muted: #687078;
+      --border: #f0dfcf;
+      --white: #ffffff;
+      --shadow: 0 8px 30px rgba(115, 73, 35, 0.07);
+    }
+
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      background: #ffffff;
-      color: #24292f;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                   Helvetica, Arial, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Arial, sans-serif;
       line-height: 1.7;
     }
 
-    .page {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 35px 28px 70px;
+    a {
+      color: var(--orange-dark);
+      text-decoration: none;
     }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand img {
+      display: block;
+      width: 145px;
+      max-height: 52px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text);
+    }
+
+    .nav-links .nav-cta {
+      color: white;
+      background: var(--orange);
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, #ffe5cc 0, transparent 32%),
+        linear-gradient(135deg, #fffaf5, #fff0e1);
+      padding: 85px 20px 80px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo {
+      width: 175px;
+      max-width: 65%;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid #f5c69f;
+      border-radius: 30px;
+      background: #fff8f1;
+      color: var(--orange-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 900px;
+      margin: 22px auto 16px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+    }
+
+    .hero h1 span {
+      color: var(--orange-dark);
+    }
+
+    .hero p {
+      max-width: 790px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--orange);
+      color: white;
+      box-shadow: 0 5px 15px rgba(237, 135, 55, 0.2);
+    }
+
+    .button-primary:hover {
+      background: var(--orange-dark);
+      color: white;
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Content */
+
+    .content-section {
+      padding: 65px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .accent-line {
+      width: 55px;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 5px;
+      margin-bottom: 16px;
+    }
+
+    /* Markdown content */
 
     #content {
       overflow-wrap: anywhere;
     }
 
     #content h1 {
-      font-size: 2.35rem;
-      line-height: 1.2;
-      border-bottom: 1px solid #d8dee4;
-      padding-bottom: 14px;
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-top: 42px;
     }
 
     #content h2 {
-      font-size: 1.65rem;
-      margin-top: 48px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid #d8dee4;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      margin-top: 58px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     #content h3 {
       font-size: 1.25rem;
-      margin-top: 32px;
+      margin-top: 35px;
+      color: #383b40;
     }
 
     #content p {
       margin: 16px 0;
     }
 
-    #content a {
-      color: #0969da;
-      text-decoration: none;
-    }
-
-    #content a:hover {
-      text-decoration: underline;
+    #content strong {
+      color: #33353a;
     }
 
     #content img {
@@ -83,33 +269,50 @@
       width: 100%;
       overflow-x: auto;
       border-collapse: collapse;
-      margin: 22px 0;
+      margin: 24px 0;
+      border-radius: 10px;
     }
 
     #content th,
     #content td {
-      border: 1px solid #d0d7de;
-      padding: 10px 14px;
+      border: 1px solid var(--border);
+      padding: 12px 15px;
       text-align: left;
     }
 
     #content th {
-      background: #f6f8fa;
-      font-weight: 600;
+      background: var(--orange-light);
+      color: #713d19;
+    }
+
+    #content tr:nth-child(even) td {
+      background: #fffcf9;
+    }
+
+    #content ul,
+    #content ol {
+      padding-left: 25px;
+    }
+
+    #content li {
+      margin: 7px 0;
     }
 
     #content blockquote {
-      margin-left: 0;
-      padding: 5px 18px;
-      border-left: 4px solid #0969da;
-      color: #57606a;
+      margin: 22px 0;
+      padding: 12px 20px;
+      background: var(--orange-pale);
+      border-left: 4px solid var(--orange);
+      border-radius: 0 8px 8px 0;
+      color: var(--muted);
     }
 
     #content pre {
       overflow-x: auto;
       padding: 18px;
-      background: #f6f8fa;
-      border-radius: 8px;
+      background: #fff8f1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
     #content code {
@@ -118,48 +321,181 @@
 
     #content hr {
       border: 0;
-      border-top: 1px solid #d8dee4;
-      margin: 36px 0;
+      border-top: 1px solid var(--border);
+      margin: 40px 0;
     }
 
-    .footer {
-      border-top: 1px solid #d8dee4;
-      margin-top: 60px;
-      padding-top: 25px;
+    /* CTA */
+
+    .final-cta {
+      margin: 65px 0;
+      padding: 55px 25px;
       text-align: center;
-      color: #57606a;
+      border: 1px solid #f5d3b5;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff8f1, #ffeddd);
+    }
+
+    .final-cta h2 {
+      margin: 0 0 12px;
+      font-size: 32px;
+    }
+
+    .final-cta p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #fffaf5;
+      border-top: 1px solid var(--border);
+      padding: 35px 20px;
+      text-align: center;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    @media (max-width: 600px) {
-      .page {
-        padding: 20px 16px 45px;
+    footer img {
+      width: 125px;
+      max-height: 55px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
       }
 
-      #content h1 {
-        font-size: 1.8rem;
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero {
+        padding: 65px 15px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .content-section {
+        padding: 40px 0;
       }
 
       #content h2 {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
-    <article id="content">
-      <p>Loading Foresiet CTX...</p>
-    </article>
 
-    <footer class="footer">
-      <p><strong>Foresiet Cyber Threat eXchange (CTX)</strong></p>
-      <p>Intelligence. Correlation. Action.</p>
-      <p><a href="https://ctx.foresiet.com">Visit Foresiet CTX</a></p>
-      <p>© Foresiet. All rights reserved.</p>
-    </footer>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="https://foresiet.com">
+        <img
+          src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp"
+          alt="Foresiet Logo">
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#content">Platform</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="https://ctx.foresiet.com">
+          Launch CTX →
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img
+      class="hero-logo"
+      src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp"
+      alt="Foresiet">
+
+    <div>
+      <span class="eyebrow">Cyber Threat Intelligence Platform</span>
+    </div>
+
+    <h1>
+      Foresiet Cyber Threat <span>eXchange</span>
+    </h1>
+
+    <p>
+      Discover, investigate, and correlate global cyber threats
+      through a unified intelligence platform built for security
+      analysts, threat hunters, and cybersecurity teams.
+    </p>
+
+    <div class="hero-buttons">
+      <a class="button button-primary"
+         href="https://ctx.foresiet.com">
+        Explore Foresiet CTX →
+      </a>
+
+      <a class="button button-secondary"
+         href="#content">
+        Explore Platform
+      </a>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="content-section" id="about">
+      <div class="section-heading">
+        <div class="accent-line"></div>
+        <h2>Cyber Threat Intelligence. Unified.</h2>
+        <p>
+          Turn raw threat data into actionable cyber threat intelligence.
+        </p>
+      </div>
+
+      <article id="content">
+        <p>Loading Foresiet CTX information...</p>
+      </article>
+    </section>
+
+    <section class="final-cta" id="contact">
+      <h2>Discover. Investigate. Correlate.</h2>
+      <p>
+        Explore the Foresiet Cyber Threat eXchange platform.
+      </p>
+      <a class="button button-primary"
+         href="https://ctx.foresiet.com">
+        LAUNCH FORESIET CTX →
+      </a>
+    </section>
+
   </main>
+
+  <footer>
+    <a href="https://foresiet.com">
+      <img
+        src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp"
+        alt="Foresiet Logo">
+    </a>
+
+    <p><strong>Foresiet Cyber Threat eXchange (CTX)</strong></p>
+    <p>Intelligence. Correlation. Action.</p>
+    <p>
+      <a href="https://ctx.foresiet.com">Visit CTX</a>
+      &nbsp; | &nbsp;
+      <a href="https://foresiet.com">Foresiet</a>
+    </p>
+    <p>© Foresiet. All rights reserved.</p>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
@@ -168,7 +504,7 @@
     fetch("./README.md")
       .then(response => {
         if (!response.ok) {
-          throw new Error("Could not load README.md");
+          throw new Error("README.md could not be loaded.");
         }
         return response.text();
       })
@@ -183,9 +519,11 @@
       })
       .catch(error => {
         document.getElementById("content").innerHTML =
-          "<h2>Unable to load content</h2><p>Please check that README.md exists in the repository root.</p>";
+          "<p>Unable to load product information. Please check README.md.</p>";
+
         console.error(error);
       });
   </script>
+
 </body>
 </html>
