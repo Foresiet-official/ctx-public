@@ -5,7 +5,7 @@ description: Cyber Threat Intelligence Platform for vulnerability monitoring, ma
 url: "https://Foresiet-official.github.io"
 baseurl: "/foresiet-ctx"
 
-theme: minima
+#theme: minima
 
 plugins:
   - jekyll-seo-tag
