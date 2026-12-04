@@ -1,8 +1,7 @@
-
 ---
 layout: default
 title: Foresiet CTX | Cyber Threat Intelligence Platform
-description: Discover and investigate cyber threats with Foresiet CTX. Explore CVE alerts, malware intelligence, IOC lookup, threat actors, ransomware intelligence and breach exposure.
+description: Explore vulnerabilities, malware, IOCs, threat actors, ransomware and breach intelligence with Foresiet CTX.
 ---
 
 {% include_relative README.md %}
