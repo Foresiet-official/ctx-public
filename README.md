@@ -327,17 +327,3 @@ Foresiet focuses on cybersecurity intelligence and solutions that help security 
 Through Cyber Threat eXchange (CTX), Foresiet brings multiple intelligence categories and sources together in a unified environment for threat discovery, research, and investigation.
 
 ---
-
-<div align="center">
-
-[<img src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp" alt="Foresiet Logo" width="130"/>](https://foresiet.com)
-
-**Cyber Threat eXchange (CTX)**
-
-*Intelligence. Correlation. Action.*
-
-[Visit CTX](https://ctx.foresiet.com)
-
-© Foresiet. All rights reserved.
-
-</div>
