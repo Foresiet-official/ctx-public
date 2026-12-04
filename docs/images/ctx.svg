@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="Foresiet Cyber Threat eXchange (CTX)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#fffaf7"/>
+      <stop offset="1" stop-color="#ffeadf"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E05224" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#E05224" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E05224" stop-opacity="0"/>
+      <stop offset="1" stop-color="#E05224" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a45"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E05224"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#E05224"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0f172a" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#E05224" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="radarClip"><circle cx="950" cy="165" r="135"/></clipPath>
+  </defs>
+  <style>
+    .chip { fill: #fff1ea; stroke: #E05224; stroke-opacity: 0.55; }
+    .chipText { font: 600 13px 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9a3412; letter-spacing: 0.5px; }
+    .blip { fill: #E05224; animation: blip 3.6s ease-out infinite; }
+    .b2 { animation-delay: 0.9s; } .b3 { animation-delay: 1.8s; } .b4 { animation-delay: 2.7s; }
+    @keyframes blip { 0% { opacity: 0; } 8% { opacity: 1; } 60% { opacity: 0.2; } 100% { opacity: 0; } }
+  </style>
+
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="url(#grid)"/>
+
+  <!-- radar -->
+  <circle cx="950" cy="165" r="190" fill="url(#halo)"/>
+  <circle cx="950" cy="165" r="135" fill="#ffffff" fill-opacity="0.7"/>
+  <g fill="none" stroke="#E05224">
+    <circle cx="950" cy="165" r="135" stroke-opacity="0.6" stroke-width="2"/>
+    <circle cx="950" cy="165" r="100" stroke-opacity="0.3"/>
+    <circle cx="950" cy="165" r="65" stroke-opacity="0.3"/>
+    <line x1="815" y1="165" x2="1085" y2="165" stroke-opacity="0.2"/>
+    <line x1="950" y1="30" x2="950" y2="300" stroke-opacity="0.2"/>
+  </g>
+  <g clip-path="url(#radarClip)">
+    <path d="M950 165 L1085 165 A135 135 0 0 0 1045 69.5 Z" fill="url(#sweep)">
+      <animateTransform attributeName="transform" type="rotate" from="0 950 165" to="360 950 165" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <circle class="blip" cx="1032" cy="112" r="5"/>
+  <circle class="blip b2" cx="1010" cy="238" r="4"/>
+  <circle class="blip b3" cx="868" cy="214" r="5"/>
+  <circle class="blip b4" cx="884" cy="96" r="4"/>
+
+  <!-- shield -->
+  <g transform="translate(950,165)" filter="url(#shadow)">
+    <path d="M0 -46 L38 -32 V2 C38 26 21 41 0 50 C-21 41 -38 26 -38 2 V-32 Z" fill="url(#shield)" stroke="#ffffff" stroke-width="2"/>
+    <path d="M-15 1 L-4 12 L17 -11" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="64" y="86" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="#E05224">BY FORESIET</text>
+  <text x="62" y="152" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="800" fill="#0f172a">Cyber Threat <tspan fill="#E05224">eX</tspan>change</text>
+  <text x="64" y="196" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#475569">Collect, correlate and unlock live threat intelligence — <tspan fill="#E05224" font-weight="700">CTX</tspan></text>
+
+  <g transform="translate(64,226)">
+    <rect class="chip" width="66" height="30" rx="15"/><text class="chipText" x="33" y="20" text-anchor="middle">CVE</text>
+    <rect class="chip" x="76" width="94" height="30" rx="15"/><text class="chipText" x="123" y="20" text-anchor="middle">Malware</text>
+    <rect class="chip" x="180" width="126" height="30" rx="15"/><text class="chipText" x="243" y="20" text-anchor="middle">Threat Actors</text>
+    <rect class="chip" x="316" width="122" height="30" rx="15"/><text class="chipText" x="377" y="20" text-anchor="middle">Ransom Leaks</text>
+    <rect class="chip" x="448" width="116" height="30" rx="15"/><text class="chipText" x="506" y="20" text-anchor="middle">Stealer Logs</text>
+    <rect class="chip" x="574" width="60" height="30" rx="15"/><text class="chipText" x="604" y="20" text-anchor="middle">IOC</text>
+  </g>
+
+  <!-- animated stripe -->
+  <rect y="332" width="1200" height="8" fill="url(#stripe)"/>
+  <rect y="332" width="220" height="8" fill="url(#shine)" opacity="0.7">
+    <animate attributeName="x" from="-220" to="1200" dur="5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
