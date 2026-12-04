@@ -1,7 +1,5 @@
  <div align="center">
 
-<!-- [<img src="https://foresiet.com/wp-content/uploads/2025/04/Group-18.webp" alt="Foresiet Logo" width="180"/>](https://foresiet.com) -->
-
 # Foresiet Cyber Threat eXchange (CTX)
 
 [<img src="docs/images/ctx.svg" alt="Foresiet CTX" />](https://ctx.foresiet.com)
